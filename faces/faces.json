@@ -40,6 +40,26 @@
    "desc": "Retro-Sonne mit Gitterboden, Farbe der Uhrzeit anpassbar",
    "notes": "Erste Version",
    "size": 397394
+  },
+  {
+   "pkg": "de.catcar727.infowerk",
+   "name": "InfoWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "infowerk-1.0-release.apk",
+   "desc": "Alles auf einen Blick: Wetter im WetterWerk-Stil, Puls, Schritte, Akku, Termin",
+   "notes": "Erste Version",
+   "size": 311469
+  },
+  {
+   "pkg": "de.catcar727.pulswerk",
+   "name": "PulsWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "pulswerk-1.0-release.apk",
+   "desc": "Animierte Herzlinie im Takt deines Pulses mit Herzfrequenzzonen",
+   "notes": "Erste Version",
+   "size": 262306
   }
  ]
 }
