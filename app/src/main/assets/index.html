@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>UhrWerk</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Start-Animation: Ring zeichnet sich, Armband erscheint, Punkt leuchtet auf -->
+<div id="splash">
+  <svg class="splash-logo" viewBox="0 0 120 120" aria-hidden="true">
+    <path class="b" d="M50 23l2-11h16l2 11M50 97l2 11h16l2-11"/>
+    <path class="r" pathLength="100" d="M96 38.4A42 42 0 1 1 81.6 24"/>
+    <circle class="w" cx="89.7" cy="30.3" r="9"/>
+    <circle class="d" cx="89.7" cy="30.3" r="3.6"/>
+  </svg>
+  <div class="splash-name">UhrWerk<sup class="vlabel"></sup></div>
+</div>
+
+<header id="top">
+  <div class="brand">UhrWerk<sup class="vlabel"></sup></div>
+  <button class="ring-btn" id="connBtn" aria-label="Verbinden"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.2 15.6a5.5 5.5 0 0 1 7.6 0"/><circle cx="12" cy="18.6" r="1" class="f"/></svg></button>
+</header>
+
+<main>
+  <!-- ===== UHR ===== -->
+  <section id="v-watch" class="view active">
+    <div class="hero">
+      <svg id="ticki" viewBox="0 0 120 120" aria-label="Ticki">
+        <g class="body">
+          <path class="strap" d="M50 22l2-10h16l2 10M50 98l2 10h16l2-10"/>
+          <path class="ring" d="M96 38.4A42 42 0 1 1 81.6 24"/>
+          <circle class="dot" cx="89.7" cy="30.3" r="5"/>
+          <ellipse class="eye" cx="47" cy="56" rx="4" ry="5"/><ellipse class="eye" cx="73" cy="56" rx="4" ry="5"/>
+          <path class="happy" d="M41 58q6-8 12 0M67 58q6-8 12 0"/>
+          <path class="lid" d="M42 57h10M68 57h10"/>
+          <path class="mouth" id="mouth" d="M52 73q8 5 16 0"/>
+          <text class="zz" x="92" y="20">z</text>
+        </g>
+      </svg>
+      <div><div class="say-t" id="sayT">—</div><div class="say-s" id="sayS"></div></div>
+    </div>
+    <div id="bubble"></div>
+
+    <div id="conn"></div>
+
+    <div class="sec" id="instSec">
+      <h2>Auf die Uhr installieren <span class="muted" id="instHint"></span></h2>
+      <div id="inst"></div>
+    </div>
+
+    <div class="sec" id="infoSec" hidden>
+      <h2>Deine Uhr <span class="muted" id="infoWhen"></span></h2>
+      <div class="stats" id="infoStats"></div>
+      <div class="kv" id="infoKv"></div>
+      <div class="row-btns"><button class="btn" id="shotBtn">Screenshot</button><button class="btn" id="infoBtn">Aktualisieren</button></div>
+    </div>
+
+    <div class="sec" id="histSec" hidden>
+      <h2>Verlauf <span class="muted" id="histCount"></span></h2>
+      <div id="hist"></div>
+    </div>
+  </section>
+
+  <!-- ===== APPS AUF DER UHR ===== -->
+  <section id="v-apps" class="view">
+    <div class="page-t">Auf der Uhr</div>
+    <input id="search" type="search" placeholder="App suchen" autocomplete="off">
+    <div class="chips row" id="filters">
+      <button class="chip on" data-f="all">Alle</button>
+      <button class="chip" data-f="launch">Mit Symbol</button>
+      <button class="chip" data-f="hidden">Zifferblätter &amp; Dienste</button>
+      <button class="chip" data-f="mine">Über UhrWerk</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- ===== EINSTELLUNGEN ===== -->
+  <section id="v-set" class="view">
+    <div class="page-t">Einstellungen</div>
+    <div id="settings"></div>
+  </section>
+</main>
+
+<div id="sheet" class="sheet" hidden><div class="sheet-in"><div class="sheet-h"><b id="sheetTitle"></b><button class="ring-btn small" id="sheetClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div><div id="sheetBody"></div></div></div>
+<div id="toast"></div>
+
+<div id="upd" class="sheet" hidden><div class="sheet-in">
+  <div class="sheet-h"><b id="updTitle">Update verfügbar</b><button class="ring-btn small" id="updClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+  <div class="muted" id="updSub" style="font-size:12.5px"></div>
+  <div id="updNotes" class="upd-notes"></div>
+  <div class="upd-bar" id="updBar" hidden><i id="updFill"></i></div>
+  <div class="muted" id="updState" style="font-size:12.5px;margin-top:8px"></div>
+  <button class="btn solid wide" id="updGo">Jetzt installieren</button>
+  <div class="upd-relaunch" id="updRelaunch" hidden>
+    <div><b>Danach automatisch neu starten?</b><small>Dafür einmalig „Über anderen Apps einblenden“ erlauben. Sonst erscheint nach dem Update eine Meldung zum Öffnen.</small></div>
+    <button class="btn" id="relaunchAllow">Erlauben</button>
+  </div>
+</div></div>
+
+<!-- Neuigkeiten / Einführung: Vollbild beim Öffnen -->
+<div id="news" class="overlay" hidden>
+  <div class="news-in">
+    <div class="news-top"><span class="muted" id="newsKicker">Willkommen</span><button class="ring-btn small" id="newsClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+    <div class="news-track" id="newsTrack"></div>
+    <div class="news-bottom"><div class="news-dots" id="newsDots"></div><button class="btn solid" id="newsNext">Weiter</button></div>
+  </div>
+</div>
+
+<!-- Feedback -->
+<div id="fb" class="sheet" hidden><div class="sheet-in">
+  <div class="sheet-h"><b>Feedback</b><button class="ring-btn small" id="fbClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
+  <div class="fb-l">Worum geht es?</div>
+  <div class="chips" id="fbType"></div>
+  <div class="fb-l">Welcher Bereich?</div>
+  <div class="chips" id="fbArea"></div>
+  <div class="fb-l">Wie gefällt dir UhrWerk?</div>
+  <div class="rate" id="fbRate"></div>
+  <div class="fb-l">Schnellauswahl</div>
+  <div class="chips" id="fbQuick"></div>
+  <div class="fb-l">Deine Nachricht <span class="muted">(optional)</span></div>
+  <textarea id="fbText" rows="3" placeholder="Was ist dir aufgefallen?"></textarea>
+  <label class="set fb-dev"><div class="l">Geräteinfos anhängen<small id="fbDevInfo">App-Version, Android-Version, Gerät, Uhr</small></div><span class="sw"><input type="checkbox" id="fbDev" checked><span></span></span></label>
+  <button class="btn solid wide" id="fbSend">Per Messenger teilen</button>
+</div></div>
+
+<nav id="nav">
+  <button data-v="watch" class="on">Uhr</button>
+  <button data-v="apps">Apps</button>
+  <button data-v="fb">Feedback</button>
+  <button data-v="set">Einstellungen</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+UhrWerk 1.0
+- Galaxy Watch per Kopplungscode verbinden (Debugging über WLAN), danach automatisch
+- APKs und Zifferblätter vom Handy direkt auf die Uhr installieren – auch über „Teilen“
+- Apps auf der Uhr anzeigen und deinstallieren
+- Uhr-Infos (Modell, Wear OS, Akku, Speicher) und Screenshots von der Uhr

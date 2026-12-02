@@ -1,0 +1,53 @@
+plugins { id 'com.android.application' }
+
+def ver = file('../version.txt').text.trim()
+def parts = ver.split('\\.')
+
+android {
+    namespace 'app.uhrwerk'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'app.uhrwerk'
+        minSdk 30
+        targetSdk 37
+        versionCode parts[0].toInteger() * 1000 + parts[1].toInteger()
+        versionName ver
+    }
+    signingConfigs {
+        release {
+            storeFile file('release.keystore')
+            storePassword 'uhrwerk'
+            keyAlias 'uhrwerk'
+            keyPassword 'uhrwerk'
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF', 'META-INF/*.kotlin_module']
+            pickFirsts += ['META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+    implementation 'org.bouncycastle:bcprov-jdk15to18:1.81'
+    implementation 'org.bouncycastle:bcpkix-jdk15to18:1.81'
+    implementation 'androidx.annotation:annotation:1.9.1'
+}

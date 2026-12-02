@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Armband oben und unten -->
+    <path android:pathData="M45,31.5 L47,22 L61,22 L63,31.5"
+        android:strokeColor="#7D7D7D" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <path android:pathData="M45,76.5 L47,86 L61,86 L63,76.5"
+        android:strokeColor="#7D7D7D" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <!-- Ruhepol-Ring mit Punkt -->
+    <path android:pathData="M76.55,45.79 A24,24 0 1 1 62.21,31.45"
+        android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path android:pathData="M70.97,37.03 m-4,0 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0"
+        android:fillColor="#7CC08A" />
+</vector>
