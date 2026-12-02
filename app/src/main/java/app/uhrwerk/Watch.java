@@ -19,8 +19,10 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.lang.reflect.Field;
 import java.math.BigInteger;
 import java.nio.file.Files;
 import java.security.KeyFactory;
@@ -114,22 +116,15 @@ public class Watch extends AbsAdbConnectionManager {
     // ---------------------------------------------------------------- Befehle
     /** Shell-Befehl ausführen und die komplette Ausgabe zurückgeben. */
     public String shell(String cmd) throws Exception {
-        try (AdbStream s = openStream("shell:" + cmd); InputStream in = s.openInputStream()) {
-            return readAll(in, 4 << 20).trim();
+        try (AdbStream s = openStream("shell:" + cmd)) {
+            return new String(drain(s, 4 << 20, 30000, null), "UTF-8").trim();
         }
     }
 
     /** Rohe Bytes eines exec-Befehls (z. B. screencap -p). */
     public byte[] execBytes(String cmd, int max) throws Exception {
-        try (AdbStream s = openStream("exec:" + cmd); InputStream in = s.openInputStream()) {
-            ByteArrayOutputStream bo = new ByteArrayOutputStream();
-            byte[] buf = new byte[65536];
-            int n;
-            while ((n = in.read(buf)) > 0) {
-                bo.write(buf, 0, n);
-                if (bo.size() > max) break;
-            }
-            return bo.toByteArray();
+        try (AdbStream s = openStream("exec:" + cmd)) {
+            return drain(s, max, 45000, null);
         }
     }
 
@@ -152,18 +147,61 @@ public class Watch extends AbsAdbConnectionManager {
                 }
                 out.flush();
             }
-            return readAll(s.openInputStream(), 1 << 16).trim();
+            // Fertig, sobald „Success“ oder „Failure […]“ als ganze Zeile da ist
+            String res = new String(drain(s, 1 << 16, 180000, t -> {
+                String x = t.trim();
+                return x.contains("Success") || (x.contains("Failure") && t.endsWith("\n")) || x.contains("Exception");
+            }), "UTF-8").trim();
+            if (res.isEmpty()) throw new Exception("Die Uhr hat nicht geantwortet. Prüfe auf der Uhr, ob die App installiert wurde.");
+            return res;
         }
     }
 
-    private static String readAll(InputStream in, int max) throws Exception {
+    private interface Done { boolean check(String soFar); }
+
+    /**
+     * Liest alles bis zum Ende des Streams. Robuster als InputStream.read() der Bibliothek:
+     * Die blockiert endlos, wenn die Uhr den Stream schließt, während noch Daten im Puffer liegen.
+     */
+    private static byte[] drain(AdbStream s, int max, long timeoutMs, Done done) throws Exception {
         ByteArrayOutputStream bo = new ByteArrayOutputStream();
-        byte[] buf = new byte[8192];
-        int n;
-        while ((n = in.read(buf)) > 0) {
-            bo.write(buf, 0, n);
-            if (bo.size() > max) break;
+        InputStream in = s.openInputStream();
+        byte[] buf = new byte[65536];
+        long end = System.currentTimeMillis() + timeoutMs;
+        while (System.currentTimeMillis() < end && bo.size() <= max) {
+            int avail;
+            try {
+                if (s.isClosed()) break;
+                avail = s.available();
+            } catch (IOException e) {
+                break; // Stream geschlossen = Ende
+            }
+            if (avail > 0) {
+                int n;
+                try {
+                    n = in.read(buf, 0, Math.min(avail, buf.length));
+                } catch (IOException e) {
+                    break;
+                }
+                if (n < 0) break;
+                bo.write(buf, 0, n);
+                end = Math.max(end, System.currentTimeMillis() + 15000);
+                if (done != null && done.check(bo.toString("UTF-8"))) break;
+                continue;
+            }
+            if (pendingClose(s)) break; // Uhr hat geschlossen und alles ist gelesen
+            Thread.sleep(25);
         }
-        return bo.toString("UTF-8");
+        return bo.toByteArray();
+    }
+
+    private static boolean pendingClose(AdbStream s) {
+        try {
+            Field f = AdbStream.class.getDeclaredField("mPendingClose");
+            f.setAccessible(true);
+            return f.getBoolean(s);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 }

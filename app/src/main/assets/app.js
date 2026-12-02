@@ -3,7 +3,7 @@
 const N = window.N || null;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const VER = N ? N.version() : '1.0';
+const VER = N ? N.version() : '1.1';
 const UPD_REPO = 'catcar727/UhrWerk';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('uw_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -504,6 +504,7 @@ const INTRO = [
   {art: 'feedback', t: 'Feedback & Updates', p: 'Unten in der Leiste: Feedback mit Vorauswahl und Einstellungen. Neue Versionen findet UhrWerk bei jedem Öffnen selbst.'}
 ];
 const NEWS = [
+  {v: '1.1', art: 'apk', t: 'Rückmeldung nach der Installation', p: 'Nach dem Installieren meldet UhrWerk jetzt zuverlässig „Installiert“ und bleibt nicht mehr hängen. Auch Uhr-Infos, App-Liste und Screenshots haben ein Zeitlimit.'},
   {v: '1.0', art: 'ring', t: 'UhrWerk ist da', p: 'APKs und Zifferblätter per WLAN auf die Galaxy Watch bringen – mit Kopplungscode, ganz ohne PC.'},
   {v: '1.0', art: 'share', t: 'Teilen genügt', p: 'APKs aus jeder App mit UhrWerk teilen und direkt auf die Uhr installieren.'},
   {v: '1.0', art: 'apps', t: 'Apps verwalten', p: 'Apps und Zifferblätter auf der Uhr ansehen, öffnen und deinstallieren.'},
