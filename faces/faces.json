@@ -1,0 +1,45 @@
+{
+ "updated": "2026-12-02",
+ "faces": [
+  {
+   "pkg": "de.catcar727.zeitwerk",
+   "name": "ZeitWerk",
+   "ver": "1.2",
+   "vc": 3,
+   "file": "zeitwerk-1.2-release.apk",
+   "desc": "Ruhepol-Look mit Sekundenring, Ringfarbe anpassbar",
+   "notes": "Kleine Korrektur für künftige Wear-OS-Versionen",
+   "size": 264403
+  },
+  {
+   "pkg": "de.catcar727.neonwerk.ringe",
+   "name": "NeonWerk Ringe",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "neonwerk-ringe-1.0-release.apk",
+   "desc": "Leuchtende Ringe für Stunde, Minute und Sekunde, 5 Farbschemata",
+   "notes": "Erste Version",
+   "size": 259743
+  },
+  {
+   "pkg": "de.catcar727.neonwerk.analog",
+   "name": "NeonWerk Analog",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "neonwerk-analog-1.0-release.apk",
+   "desc": "Neon-Zeigeruhr, Zeiger und Skala in 5 Farben",
+   "notes": "Erste Version",
+   "size": 242262
+  },
+  {
+   "pkg": "de.catcar727.neonwerk.synthwave",
+   "name": "NeonWerk Synthwave",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "neonwerk-synthwave-1.0-release.apk",
+   "desc": "Retro-Sonne mit Gitterboden, Farbe der Uhrzeit anpassbar",
+   "notes": "Erste Version",
+   "size": 397394
+  }
+ ]
+}

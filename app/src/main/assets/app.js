@@ -3,13 +3,13 @@
 const N = window.N || null;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const VER = N ? N.version() : '1.1';
+const VER = N ? N.version() : '1.2';
 const UPD_REPO = 'catcar727/UhrWerk';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('uw_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('uw_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const cfg = Object.assign({autoConnect: true, autoUpdate: true}, LS.get('cfg', {}));
+const cfg = Object.assign({autoConnect: true, autoUpdate: true, faceUpdates: true}, LS.get('cfg', {}));
 const saveCfg = () => LS.set('cfg', cfg);
 let toastT;
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 2600); }
@@ -40,6 +40,7 @@ const TIPS = [
   'Der Verbindungs-Port ändert sich nach jedem Neustart der Uhr. Ich suche ihn selbst.',
   'Zifferblätter findest du nach der Installation in der Zifferblatt-Auswahl der Uhr.',
   'Unter „Apps“ siehst du alles, was du selbst auf die Uhr gebracht hast.',
+  'Neue Versionen deiner Zifferblätter zeige ich dir unter „Zifferblätter“.',
   'Debugging über WLAN kostet etwas Akku. Schalte es aus, wenn du fertig bist.'
 ];
 function renderHero(msg) {
@@ -114,6 +115,7 @@ window.onConnect = (ok, msg, inf) => {
     connErr = ''; autoTried = false; scan(false);
     setInfo(inf);
     if (!connQuiet) toast('Verbunden mit ' + (st.name || 'der Uhr'));
+    if (cfg.faceUpdates) { loadCatalog(); appsLoading = false; loadApps(); }
     renderHero('');
   } else {
     connErr = msg;
@@ -226,10 +228,12 @@ const ICON_FACE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path
 const ICON_APP = '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M10 12h4M12 10v4"/></svg>';
 window.onApk = a => {
   apk = a; inst = {busy: false, pc: 0, msg: '', ok: null, raw: ''};
+  const auto = autoInstallPkg && a.pkg === autoInstallPkg; autoInstallPkg = ''; catBusy = ''; renderFaces();
+  if (auto && st.connected) { show('watch'); renderHero(); return startInstall(); }
   show('watch'); renderInst(); renderHero(a.ok ? (a.label || a.file) + ' ist bereit.' : '');
   setTimeout(() => { const s = $('#instSec'); s && s.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 150);
 };
-window.onApkError = m => toast('APK konnte nicht gelesen werden: ' + m);
+window.onApkError = m => { catBusy = ''; autoInstallPkg = ''; renderFaces(); toast('APK konnte nicht geladen werden: ' + m); };
 function renderInst() {
   const el = $('#inst');
   $('#instHint').textContent = apk ? '' : 'APK oder Zifferblatt';
@@ -302,6 +306,7 @@ window.onInstDone = (ok, out) => {
   hist.unshift({t: Date.now(), l: label, v: apk ? apk.ver : '', ok, m: ok ? '' : inst.msg});
   hist = hist.slice(0, 30); LS.set('hist', hist);
   renderInst(); renderHist();
+  if (ok && st.connected) setTimeout(() => { appsLoading = false; loadApps(); }, 600);
 };
 let reinstallPending = false;
 window.onUninst = (pkg, ok, out) => {
@@ -323,6 +328,50 @@ function renderHist() {
   $('#hist').innerHTML = hist.slice(0, 8).map(h => `<div class="hi"><div class="t">${dshort(h.t)}</div><div class="a">${esc(h.l)}${h.v ? ' <span class="muted">' + esc(h.v) + '</span>' : ''}</div><div class="s ${h.ok ? 'ok' : 'no'}">${h.ok ? '✓' : '✕'}</div></div>`).join('');
 }
 
+
+/* ---------- Zifferblatt-Katalog & Updates (1.2) ---------- */
+const CAT_BASE = 'https://raw.githubusercontent.com/catcar727/UhrWerk/main/faces/';
+let catalog = LS.get('catalog', null), catBusy = '', autoInstallPkg = '', faceNotified = '';
+async function loadCatalog() {
+  if (!cfg.faceUpdates) return;
+  try {
+    const r = await (await fetch(CAT_BASE + 'faces.json?t=' + Date.now())).json();
+    if (r && r.faces) { catalog = r.faces; LS.set('catalog', catalog); }
+  } catch (e) {}
+  renderFaces();
+}
+const watchVc = p => { const a = (watchApps || []).find(x => x.p === p); return a ? (+a.v || 0) : -1; };
+function faceUpdates() { return (catalog || []).filter(f => { const v = watchVc(f.pkg); return v >= 0 && v < f.vc; }); }
+function renderFaces() {
+  const sec = $('#facesSec');
+  if (!cfg.faceUpdates || !catalog || !catalog.length || !st.paired) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const known = !!watchApps;
+  const ups = known ? faceUpdates() : [];
+  $('#facesHint').textContent = !st.connected ? 'nicht verbunden' : !known ? 'prüfe …' : ups.length ? ups.length + (ups.length === 1 ? ' Update' : ' Updates') : 'alles aktuell';
+  $('#faces').innerHTML = catalog.map(f => {
+    const v = known ? watchVc(f.pkg) : null;
+    let right = '', sub = esc(f.desc || '');
+    if (catBusy === f.pkg) right = '<span class="ok">lädt …</span>';
+    else if (v === null || !st.connected) right = '';
+    else if (v < 0) right = `<button class="btn" data-face="${esc(f.pkg)}">Installieren</button>`;
+    else if (v < f.vc) { right = `<button class="btn solid" data-face="${esc(f.pkg)}">Update</button>`; sub = '<i>Neu: ' + esc(f.ver) + '</i>' + (f.notes ? ' · ' + esc(f.notes) : ''); }
+    else { right = '<span class="ok">✓ aktuell</span>'; sub = '<b>Auf der Uhr</b> · ' + sub; }
+    return `<div class="face"><div class="l"><div class="n">${esc(f.name)}<sup>${esc(f.ver)}</sup></div><div class="p">${sub}</div></div>${right}</div>`;
+  }).join('');
+  if (known && ups.length && st.connected) {
+    const key = ups.map(f => f.pkg + f.vc).join();
+    if (faceNotified !== key) { faceNotified = key; renderHero(ups.length === 1 ? ups[0].name + ' ' + ups[0].ver + ' ist da – unten bei Zifferblätter.' : ups.length + ' Zifferblatt-Updates warten unten auf dich.'); }
+  }
+}
+$('#faces').addEventListener('click', e => {
+  const b = e.target.closest('[data-face]'); if (!b || !N) return;
+  const f = (catalog || []).find(x => x.pkg === b.dataset.face); if (!f) return;
+  if (!st.connected) return toast('Erst mit der Uhr verbinden');
+  catBusy = f.pkg; autoInstallPkg = f.pkg; renderFaces();
+  N.fetchApk(CAT_BASE + encodeURIComponent(f.file), f.file);
+});
+
 /* ---------- Apps auf der Uhr ---------- */
 let watchApps = null, appsErr = '', appsLoading = false, filter = 'all', query = '';
 const GENERIC = ['app', 'android', 'watch', 'wear', 'mobile', 'watchface', 'face', 'free', 'pro', 'release', 'main'];
@@ -342,7 +391,7 @@ window.onApps = (list, err) => {
   appsLoading = false;
   if (list) { watchApps = list.map(a => Object.assign(a, {n: pretty(a.p)})).sort((x, y) => x.n.localeCompare(y.n, 'de')); }
   else appsErr = err || 'Liste konnte nicht geladen werden';
-  loadState(); renderApps();
+  loadState(); renderApps(); renderFaces();
 };
 function renderApps() {
   const el = $('#list');
@@ -427,7 +476,7 @@ function show(v) {
   if (v === 'apps') { renderApps(); if (st.connected && (!watchApps || !appsLoading)) loadApps(); }
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) show(b.dataset.v); });
-function renderAll() { renderHero(); renderConn(); renderInst(); renderInfo(); renderHist(); if (view === 'apps') renderApps(); if (view === 'set') renderSettings(); }
+function renderAll() { renderHero(); renderConn(); renderInst(); renderFaces(); renderInfo(); renderHist(); if (view === 'apps') renderApps(); if (view === 'set') renderSettings(); }
 
 /* ---------- Einstellungen ---------- */
 function sw(id, on) { return `<label class="sw"><input type="checkbox" data-set="${id}" ${on ? 'checked' : ''}><span></span></label>`; }
@@ -443,6 +492,8 @@ function renderSettings() {
     h += row('Noch keine Uhr gekoppelt', 'Die Kopplung startest du im Bereich „Uhr“', '<button class="btn" data-act="toWatch">Koppeln</button>');
   }
   h += row('Anleitung: Uhr vorbereiten', 'Entwickleroptionen und Debugging über WLAN einschalten', '<button class="btn" data-act="howto">Ansehen</button>');
+  h += '<div class="sec-t">Zifferblätter</div>';
+  h += row('Zifferblatt-Updates suchen', 'Vergleicht beim Verbinden die Zifferblätter auf der Uhr mit dem Katalog auf GitHub', sw('faceUpdates', cfg.faceUpdates));
   h += '<div class="sec-t">Installationen</div>';
   h += row('Verlauf leeren', hist.length + ' Einträge – nur auf diesem Handy', '<button class="btn" data-act="clearHist">Leeren</button>');
   h += '<div class="sec-t">Updates</div>';
@@ -460,6 +511,7 @@ function renderSettings() {
 $('#settings').addEventListener('change', e => {
   const k = e.target.dataset.set; if (!k) return;
   cfg[k] = e.target.checked; saveCfg(); renderSettings();
+  if (k === 'faceUpdates') { if (cfg.faceUpdates) { loadCatalog(); if (st.connected) loadApps(); } renderFaces(); }
 });
 $('#settings').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -504,6 +556,7 @@ const INTRO = [
   {art: 'feedback', t: 'Feedback & Updates', p: 'Unten in der Leiste: Feedback mit Vorauswahl und Einstellungen. Neue Versionen findet UhrWerk bei jedem Öffnen selbst.'}
 ];
 const NEWS = [
+  {v: '1.2', art: 'apps', t: 'Zifferblätter immer aktuell', p: 'Beim Verbinden vergleicht UhrWerk deine Zifferblätter mit dem Katalog auf GitHub. Neue Versionen installierst du mit einem Tipp auf „Update“ – fehlende Zifferblätter direkt mit „Installieren“.'},
   {v: '1.1', art: 'apk', t: 'Rückmeldung nach der Installation', p: 'Nach dem Installieren meldet UhrWerk jetzt zuverlässig „Installiert“ und bleibt nicht mehr hängen. Auch Uhr-Infos, App-Liste und Screenshots haben ein Zeitlimit.'},
   {v: '1.0', art: 'ring', t: 'UhrWerk ist da', p: 'APKs und Zifferblätter per WLAN auf die Galaxy Watch bringen – mit Kopplungscode, ganz ohne PC.'},
   {v: '1.0', art: 'share', t: 'Teilen genügt', p: 'APKs aus jeder App mit UhrWerk teilen und direkt auf die Uhr installieren.'},
@@ -544,7 +597,7 @@ $('#newsClose').addEventListener('click', closeNews);
 /* ---------- Feedback ---------- */
 const FB = {
   type: ['Lob', 'Fehler', 'Idee / Wunsch', 'Frage'],
-  area: ['Koppeln', 'Verbinden', 'Installieren', 'Teilen', 'Apps auf der Uhr', 'Uhr-Infos', 'Screenshot', 'Ticki', 'Updates', 'Design', 'Sonstiges'],
+  area: ['Koppeln', 'Verbinden', 'Installieren', 'Zifferblatt-Updates', 'Teilen', 'Apps auf der Uhr', 'Uhr-Infos', 'Screenshot', 'Ticki', 'Updates', 'Design', 'Sonstiges'],
   quick: ['Kopplung klappt nicht', 'Uhr wird nicht gefunden', 'Verbindung bricht ab', 'Installation schlägt fehl', 'Zifferblatt taucht nicht auf', 'App-Liste bleibt leer', 'Screenshot fehlt', 'Update klappt nicht', 'Gefällt mir sehr']
 };
 const fbSel = {type: 'Lob', area: new Set(), quick: new Set(), rate: 0};
@@ -661,6 +714,7 @@ window.onResume = () => {
 loadState();
 try { const a = N ? N.apk() : ''; if (a) apk = JSON.parse(a); } catch (e) {}
 renderAll(); renderHero('');
+setTimeout(loadCatalog, 1500);
 if (st.paired && !st.connected && cfg.autoConnect) setTimeout(() => connect('', 0, true), 400);
 (() => {
   const sp = $('#splash'); if (!sp) return;

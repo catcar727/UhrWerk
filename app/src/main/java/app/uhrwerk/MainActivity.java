@@ -209,37 +209,42 @@ public class MainActivity extends Activity {
                     int n;
                     while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                 }
-                apkFile = f;
-                JSONObject o = new JSONObject();
-                o.put("file", name);
-                o.put("size", f.length());
-                PackageManager pm = getPackageManager();
-                PackageInfo pi = pm.getPackageArchiveInfo(f.getPath(), PackageManager.GET_CONFIGURATIONS);
-                boolean face = false, wear = false;
-                try (ZipFile z = new ZipFile(f)) {
-                    face = z.getEntry("res/raw/watchface.xml") != null || z.getEntry("res/xml/watch_face_info.xml") != null;
-                } catch (Exception ignored) {}
-                if (pi != null) {
-                    pi.applicationInfo.sourceDir = f.getPath();
-                    pi.applicationInfo.publicSourceDir = f.getPath();
-                    o.put("label", String.valueOf(pi.applicationInfo.loadLabel(pm)));
-                    o.put("pkg", pi.packageName);
-                    o.put("ver", pi.versionName == null ? "" : pi.versionName);
-                    o.put("min", pi.applicationInfo.minSdkVersion);
-                    if (pi.reqFeatures != null)
-                        for (FeatureInfo fi : pi.reqFeatures) if ("android.hardware.type.watch".equals(fi.name)) wear = true;
-                    o.put("ok", true);
-                } else {
-                    o.put("ok", false);
-                }
-                o.put("face", face);
-                o.put("wear", wear || face);
-                apkJson = o.toString();
-                if (ready) js("window.onApk&&onApk(" + apkJson + ")");
+                parseApk(f, name);
             } catch (Exception e) {
                 js("window.onApkError&&onApkError(" + q(String.valueOf(e.getMessage())) + ")");
             }
         }).start();
+    }
+
+
+    private void parseApk(File f, String name) throws Exception {
+        apkFile = f;
+        JSONObject o = new JSONObject();
+        o.put("file", name);
+        o.put("size", f.length());
+        PackageManager pm = getPackageManager();
+        PackageInfo pi = pm.getPackageArchiveInfo(f.getPath(), PackageManager.GET_CONFIGURATIONS);
+        boolean face = false, wear = false;
+        try (ZipFile z = new ZipFile(f)) {
+            face = z.getEntry("res/raw/watchface.xml") != null || z.getEntry("res/xml/watch_face_info.xml") != null;
+        } catch (Exception ignored) {}
+        if (pi != null) {
+            pi.applicationInfo.sourceDir = f.getPath();
+            pi.applicationInfo.publicSourceDir = f.getPath();
+            o.put("label", String.valueOf(pi.applicationInfo.loadLabel(pm)));
+            o.put("pkg", pi.packageName);
+            o.put("ver", pi.versionName == null ? "" : pi.versionName);
+            o.put("min", pi.applicationInfo.minSdkVersion);
+            if (pi.reqFeatures != null)
+                for (FeatureInfo fi : pi.reqFeatures) if ("android.hardware.type.watch".equals(fi.name)) wear = true;
+            o.put("ok", true);
+        } else {
+            o.put("ok", false);
+        }
+        o.put("face", face);
+        o.put("wear", wear || face);
+        apkJson = o.toString();
+        if (ready) js("window.onApk&&onApk(" + apkJson + ")");
     }
 
     // ------------------------------------------------------------------ Uhr
@@ -397,6 +402,30 @@ public class MainActivity extends Activity {
                 i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/vnd.android.package-archive", "application/octet-stream"});
                 try { startActivityForResult(i, REQ_PICK); } catch (Exception e) { js("window.onApkError&&onApkError('Dateiauswahl nicht verfügbar')"); }
             });
+        }
+
+        /** Zifferblatt/APK aus dem Katalog laden und wie eine geteilte APK bereitstellen. */
+        @JavascriptInterface public void fetchApk(final String url, final String name) {
+            new Thread(() -> {
+                try {
+                    File f = new File(getCacheDir(), "watch.apk");
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(10000);
+                    c.setReadTimeout(30000);
+                    int code = c.getResponseCode();
+                    if (code >= 300 && code < 400) c = (HttpURLConnection) new URL(c.getHeaderField("Location")).openConnection();
+                    if (c.getResponseCode() != 200) throw new Exception("Download fehlgeschlagen (HTTP " + c.getResponseCode() + ")");
+                    try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(f)) {
+                        byte[] buf = new byte[65536];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                    }
+                    parseApk(f, name);
+                } catch (Exception e) {
+                    js("window.onApkError&&onApkError(" + q(String.valueOf(e.getMessage())) + ")");
+                }
+            }).start();
         }
 
         @JavascriptInterface public String apk() { return apkJson == null ? "" : apkJson; }

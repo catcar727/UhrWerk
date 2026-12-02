@@ -1,3 +1,4 @@
-UhrWerk 1.1
-- Behoben: Nach einer Installation kam keine Rückmeldung und UhrWerk hing
-- Antworten der Uhr werden jetzt mit Zeitlimit gelesen – auch Uhr-Infos, App-Liste und Screenshots können nicht mehr hängen bleiben
+UhrWerk 1.2
+- Neu: Zifferblätter-Katalog – beim Verbinden vergleicht UhrWerk deine Zifferblätter auf der Uhr mit den neuesten Versionen auf GitHub
+- Updates mit einem Tipp auf „Update“, fehlende Zifferblätter direkt mit „Installieren“
+- Dabei: ZeitWerk 1.2, NeonWerk Ringe, NeonWerk Analog und NeonWerk Synthwave
