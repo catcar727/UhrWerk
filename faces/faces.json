@@ -4,12 +4,12 @@
   {
    "pkg": "de.hitzler.muskelwerk.uhr",
    "name": "GoRilla MuskelWerk Uhr",
-   "ver": "1.0",
-   "vc": 1000,
-   "file": "gorilla-muskelwerk-uhr-1.0-release.apk",
-   "desc": "Uhr-App: Pausen-Timer mit Vibration, Sätze abhaken, Gewicht per Lünette, Live-Puls, Infofelder",
-   "notes": "Erste Version",
-   "size": 8277656
+   "ver": "1.1",
+   "vc": 1001,
+   "file": "gorilla-muskelwerk-uhr-1.1-release.apk",
+   "desc": "Uhr-App: Pausen-Timer mit Vibration, Daumen-Bewertung pro Satz, Gewicht per Lünette, Live-Puls, Infofelder",
+   "notes": "Daumen nach jedem Satz (👍 leicht / 👊 passend / 👎 zu schwer), Vorschlag wie Handy-App",
+   "size": 8280820
   },
   {
    "pkg": "de.catcar727.gorillawerk",
