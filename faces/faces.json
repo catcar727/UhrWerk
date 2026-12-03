@@ -2,6 +2,26 @@
  "updated": "2026-12-03",
  "faces": [
   {
+   "pkg": "de.hitzler.muskelwerk.uhr",
+   "name": "GoRilla MuskelWerk Uhr",
+   "ver": "1.0",
+   "vc": 1000,
+   "file": "gorilla-muskelwerk-uhr-1.0-release.apk",
+   "desc": "Uhr-App: Pausen-Timer mit Vibration, Sätze abhaken, Gewicht per Lünette, Live-Puls, Infofelder",
+   "notes": "Erste Version",
+   "size": 8277656
+  },
+  {
+   "pkg": "de.catcar727.gorillawerk",
+   "name": "GoRilla Zifferblatt",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "gorillawerk-1.0-release.apk",
+   "desc": "Kong im Goldring mit Pause, Übung, Sätzen und Woche aus der GoRilla-Uhr-App",
+   "notes": "Erste Version",
+   "size": 317437
+  },
+  {
    "pkg": "de.catcar727.zeitwerk",
    "name": "ZeitWerk",
    "ver": "1.2",
