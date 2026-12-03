@@ -100,6 +100,106 @@
    "desc": "Drehende Sternkarte, 24-h-Sonnenzeiger, funkelnde Sterne",
    "notes": "Erste Version",
    "size": 639231
+  },
+  {
+   "pkg": "de.catcar727.cockpitwerk",
+   "name": "CockpitWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "cockpitwerk-1.0-release.apk",
+   "desc": "Glascockpit mit Horizont, Kompassband, Akku- und Pulsband, Schritte, Benachrichtigungen",
+   "notes": "Erste Version",
+   "size": 222052
+  },
+  {
+   "pkg": "de.catcar727.konsolewerk",
+   "name": "KonsoleWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "konsolewerk-1.0-release.apk",
+   "desc": "Terminal-Look: Datum, KW, Puls, Schritte, Akku-Balken, Wetter, Mond, Nachrichten, blinkender Cursor",
+   "notes": "Erste Version",
+   "size": 248261
+  },
+  {
+   "pkg": "de.catcar727.nixiewerk",
+   "name": "NixieWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "nixiewerk-1.0-release.apk",
+   "desc": "Glimmröhren-Uhr mit blinkenden Glimmlampen, Puls, Schritte, Akku, KW",
+   "notes": "Erste Version",
+   "size": 393163
+  },
+  {
+   "pkg": "de.catcar727.kachelwerk",
+   "name": "KachelWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "kachelwerk-1.0-release.apk",
+   "desc": "Kachel-Dashboard: Wetter, Puls, Schrittziel, Akku mit Temperatur, Nachrichten, Termin, Mond",
+   "notes": "Erste Version",
+   "size": 201596
+  },
+  {
+   "pkg": "de.catcar727.sportwerk",
+   "name": "SportWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "sportwerk-1.0-release.apk",
+   "desc": "Große Ziffern, Herzfrequenzzonen, Schrittziel, Distanz, Kalorien, Akku",
+   "notes": "Erste Version",
+   "size": 178376
+  },
+  {
+   "pkg": "de.catcar727.rennwerk",
+   "name": "RennWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "rennwerk-1.0-release.apk",
+   "desc": "Renn-Telemetrie: Sekunden als Drehzahlbogen, Schaltblitze, Tank = Akku, Temperatur = Puls",
+   "notes": "Erste Version",
+   "size": 195362
+  },
+  {
+   "pkg": "de.catcar727.gitterwerk",
+   "name": "GitterWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "gitterwerk-1.0-release.apk",
+   "desc": "Cyber-Look mit Leiterbahnen, Lauflicht, Neon-Uhrzeit und Sechseck-Werten",
+   "notes": "Erste Version",
+   "size": 216960
+  },
+  {
+   "pkg": "de.catcar727.typowerk",
+   "name": "TypoWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "typowerk-1.0-release.apk",
+   "desc": "Schweizer Typografie auf Papier: Tag, KW, Tag des Jahres, Mond, Puls, Schritte, Akku",
+   "notes": "Erste Version",
+   "size": 534681
+  },
+  {
+   "pkg": "de.catcar727.wetterstation",
+   "name": "WetterStation",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "wetterstation-1.0-release.apk",
+   "desc": "Wetter im WetterWerk-Stil: aktuell, 5-Stunden- und 3-Tage-Vorschau",
+   "notes": "Erste Version",
+   "size": 269881
+  },
+  {
+   "pkg": "de.catcar727.aurorawerk",
+   "name": "AuroraWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "aurorawerk-1.0-release.apk",
+   "desc": "Glaskarten über bewegtem Polarlicht, Puls, Schritte, Akku, Mond",
+   "notes": "Erste Version",
+   "size": 396014
   }
  ]
 }
