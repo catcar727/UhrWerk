@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "faces": [
   {
    "pkg": "de.catcar727.zeitwerk",
@@ -60,6 +60,46 @@
    "desc": "Animierte Herzlinie im Takt deines Pulses mit Herzfrequenzzonen",
    "notes": "Erste Version",
    "size": 262306
+  },
+  {
+   "pkg": "de.catcar727.grandwerk",
+   "name": "GrandWerk Tourbillon",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "grandwerk-1.0-release.apk",
+   "desc": "Guilloché-Zifferblatt, drehender Tourbillon-Käfig, Gangreserve = Akku, 3 Farben",
+   "notes": "Erste Version",
+   "size": 1052393
+  },
+  {
+   "pkg": "de.catcar727.tempowerk",
+   "name": "TempoWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "tempowerk-1.0-release.apk",
+   "desc": "Carbon-Rennchronograph mit Tachymeter, Schritte, Puls und Akku",
+   "notes": "Erste Version",
+   "size": 392195
+  },
+  {
+   "pkg": "de.catcar727.lunawerk",
+   "name": "LunaWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "lunawerk-1.0-release.apk",
+   "desc": "Obsidian & Roségold mit echter Mondphase und Datum",
+   "notes": "Erste Version",
+   "size": 484588
+  },
+  {
+   "pkg": "de.catcar727.sternwerk",
+   "name": "SternWerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "sternwerk-1.0-release.apk",
+   "desc": "Drehende Sternkarte, 24-h-Sonnenzeiger, funkelnde Sterne",
+   "notes": "Erste Version",
+   "size": 639231
   }
  ]
 }
