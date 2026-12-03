@@ -1,4 +1,4 @@
-UhrWerk 1.2
-- Neu: Zifferblätter-Katalog – beim Verbinden vergleicht UhrWerk deine Zifferblätter auf der Uhr mit den neuesten Versionen auf GitHub
-- Updates mit einem Tipp auf „Update“, fehlende Zifferblätter direkt mit „Installieren“
-- Dabei: ZeitWerk 1.2, NeonWerk Ringe, NeonWerk Analog und NeonWerk Synthwave
+UhrWerk 1.3
+- Neu: Vorschaubilder in der App-Liste – bei Zifferblättern das echte Vorschaubild, sonst das App-Symbol
+- Apps auf der Uhr tragen jetzt ihren richtigen Namen statt des Paketnamens
+- Neuer Filter „Zifferblätter“, großes Vorschaubild im Detailfenster

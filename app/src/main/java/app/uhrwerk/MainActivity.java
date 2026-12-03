@@ -11,6 +11,10 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -48,7 +52,10 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import java.util.Enumeration;
+import java.io.ByteArrayOutputStream;
 
 import io.github.muntashirakon.adb.AdbPairingRequiredException;
 
@@ -245,6 +252,81 @@ public class MainActivity extends Activity {
         o.put("wear", wear || face);
         apkJson = o.toString();
         if (ready) js("window.onApk&&onApk(" + apkJson + ")");
+    }
+
+    // ------------------------------------------------------------------ Vorschaubilder (1.3)
+    /** Holt die APK einer App von der Uhr und liest Name + Vorschaubild (Zifferblatt) bzw. Symbol. */
+    private JSONObject thumbFor(Watch w, String pkg, String vc) throws Exception {
+        File dir = new File(getCacheDir(), "thumbs");
+        dir.mkdirs();
+        String key = pkg.replaceAll("[^A-Za-z0-9._]", "") + "_" + vc.replaceAll("[^0-9]", "");
+        File png = new File(dir, key + ".png"), meta = new File(dir, key + ".json");
+        if (png.exists() && meta.exists()) {
+            JSONObject o = new JSONObject(new String(java.nio.file.Files.readAllBytes(meta.toPath()), "UTF-8"));
+            o.put("img", "file://" + png.getAbsolutePath());
+            return o;
+        }
+        String path = "";
+        for (String l : w.shell("pm path " + pkg.replaceAll("[^A-Za-z0-9._]", "")).split("\n")) {
+            l = l.trim();
+            if (l.startsWith("package:") && (path.isEmpty() || l.endsWith("base.apk"))) path = l.substring(8);
+        }
+        if (path.isEmpty()) throw new Exception("kein Pfad");
+        String size = w.shell("stat -c %s " + path).trim();
+        long sz = 0;
+        try { sz = Long.parseLong(size); } catch (Exception ignored) {}
+        if (sz > 60L * 1024 * 1024) throw new Exception("zu groß");
+        byte[] data = w.execBytes("cat " + path, 64 << 20);
+        File apk = new File(getCacheDir(), "thumb.apk");
+        try (OutputStream o = new FileOutputStream(apk)) { o.write(data); }
+        String label = "";
+        boolean face = false;
+        Bitmap bmp = null;
+        try (ZipFile z = new ZipFile(apk)) {
+            face = z.getEntry("res/raw/watchface.xml") != null || z.getEntry("res/xml/watch_face_info.xml") != null;
+            ZipEntry best = null;
+            Enumeration<? extends ZipEntry> en = z.entries();
+            while (en.hasMoreElements()) {
+                ZipEntry e = en.nextElement();
+                String n = e.getName().toLowerCase();
+                if (n.startsWith("res/") && n.contains("preview") && (n.endsWith(".png") || n.endsWith(".webp") || n.endsWith(".jpg"))) {
+                    if (best == null || e.getSize() > best.getSize()) best = e;
+                }
+            }
+            if (best != null) {
+                try (InputStream in = z.getInputStream(best)) { bmp = BitmapFactory.decodeStream(in); }
+                face = true;
+            }
+        } catch (Exception ignored) {}
+        PackageManager pm = getPackageManager();
+        PackageInfo pi = pm.getPackageArchiveInfo(apk.getPath(), 0);
+        if (pi != null && pi.applicationInfo != null) {
+            pi.applicationInfo.sourceDir = apk.getPath();
+            pi.applicationInfo.publicSourceDir = apk.getPath();
+            try { label = String.valueOf(pi.applicationInfo.loadLabel(pm)); } catch (Exception ignored) {}
+            if (bmp == null) {
+                try {
+                    Drawable d = pi.applicationInfo.loadIcon(pm);
+                    int s = 160;
+                    bmp = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
+                    Canvas c = new Canvas(bmp);
+                    d.setBounds(0, 0, s, s);
+                    d.draw(c);
+                } catch (Exception ignored) {}
+            }
+        }
+        apk.delete();
+        if (bmp != null) {
+            int s = 180;
+            Bitmap sc = Bitmap.createScaledBitmap(bmp, s, s * bmp.getHeight() / Math.max(1, bmp.getWidth()), true);
+            try (OutputStream o = new FileOutputStream(png)) { sc.compress(Bitmap.CompressFormat.PNG, 92, o); }
+        }
+        JSONObject o = new JSONObject();
+        o.put("label", label);
+        o.put("face", face);
+        try (OutputStream out = new FileOutputStream(meta)) { out.write(o.toString().getBytes("UTF-8")); }
+        if (png.exists()) o.put("img", "file://" + png.getAbsolutePath());
+        return o;
     }
 
     // ------------------------------------------------------------------ Uhr
@@ -479,6 +561,18 @@ public class MainActivity extends Activity {
                     js("window.onApps&&onApps(" + a + ")");
                 } catch (Throwable e) {
                     js("window.onApps&&onApps(null," + q(friendly(e)) + ")");
+                }
+            });
+        }
+
+        @JavascriptInterface public void thumb(String pkg, String vc) {
+            adb.execute(() -> {
+                try {
+                    Watch w = watch();
+                    if (!w.isConnected()) w.open(null, 0);
+                    js("window.onThumb&&onThumb(" + q(pkg) + "," + thumbFor(w, pkg, vc) + ")");
+                } catch (Throwable e) {
+                    js("window.onThumb&&onThumb(" + q(pkg) + ",null)");
                 }
             });
         }

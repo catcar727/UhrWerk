@@ -3,7 +3,7 @@
 const N = window.N || null;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const VER = N ? N.version() : '1.2';
+const VER = N ? N.version() : '1.3';
 const UPD_REPO = 'catcar727/UhrWerk';
 const LS = {
   get(k, d) { try { const v = localStorage.getItem('uw_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -374,8 +374,39 @@ $('#faces').addEventListener('click', e => {
 
 /* ---------- Apps auf der Uhr ---------- */
 let watchApps = null, appsErr = '', appsLoading = false, filter = 'all', query = '';
+/* Vorschaubilder (1.3): Name + Bild je App, zwischengespeichert pro Versionscode */
+const thumbs = LS.get('thumbs', {});
+let thumbQueue = [], thumbBusy = '';
+const isFace = a => (thumbs[a.p] && thumbs[a.p].face) || (mine[a.p] && mine[a.p].face) || (catalog || []).some(f => f.pkg === a.p);
+function queueThumbs() {
+  if (!N || !st.connected || !watchApps) return;
+  thumbQueue = watchApps.filter(a => !thumbs[a.p] || thumbs[a.p].vc !== a.v).map(a => a);
+  nextThumb();
+}
+function nextThumb() {
+  if (thumbBusy || !thumbQueue.length || !st.connected) return;
+  const a = thumbQueue.shift(); thumbBusy = a.p;
+  N.thumb(a.p, String(a.v || '0'));
+}
+window.onThumb = (p, o) => {
+  const a = (watchApps || []).find(x => x.p === p);
+  thumbs[p] = Object.assign({vc: a ? a.v : ''}, o || {failed: true});
+  LS.set('thumbs', thumbs);
+  if (a) { a.n = pretty(p); watchApps.sort((x, y) => x.n.localeCompare(y.n, 'de')); }
+  thumbBusy = '';
+  if (view === 'apps') renderApps();
+  nextThumb();
+};
+function thumbHtml(a, big) {
+  const t = thumbs[a.p], round = isFace(a) ? ' round' : '';
+  const cls = 'th' + round + (big ? ' big' : '');
+  if (t && t.img) return `<div class="${cls}"><img src="${esc(t.img)}" alt=""></div>`;
+  const busy = thumbBusy === a.p || (!t && st.connected);
+  return `<div class="${cls} empty${busy ? ' busy' : ''}"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3.5"/></svg></div>`;
+}
 const GENERIC = ['app', 'android', 'watch', 'wear', 'mobile', 'watchface', 'face', 'free', 'pro', 'release', 'main'];
 function pretty(p) {
+  if (thumbs[p] && thumbs[p].label) return thumbs[p].label;
   if (mine[p]) return mine[p].l;
   const parts = p.split('.').filter(x => x && !/^(com|de|org|net|io|app)$/.test(x));
   let s = parts.length ? parts[parts.length - 1] : p;
@@ -391,7 +422,7 @@ window.onApps = (list, err) => {
   appsLoading = false;
   if (list) { watchApps = list.map(a => Object.assign(a, {n: pretty(a.p)})).sort((x, y) => x.n.localeCompare(y.n, 'de')); }
   else appsErr = err || 'Liste konnte nicht geladen werden';
-  loadState(); renderApps(); renderFaces();
+  loadState(); renderApps(); renderFaces(); queueThumbs();
 };
 function renderApps() {
   const el = $('#list');
@@ -404,14 +435,14 @@ function renderApps() {
   const q = query.toLowerCase();
   const rows = (watchApps || []).filter(a => {
     if (filter === 'launch' && !a.l) return false;
-    if (filter === 'hidden' && a.l) return false;
+    if (filter === 'faces' && (a.l || !isFace(a) && thumbs[a.p] && !thumbs[a.p].failed)) return false;
     if (filter === 'mine' && !mine[a.p]) return false;
     if (q && !a.n.toLowerCase().includes(q) && !a.p.toLowerCase().includes(q)) return false;
     return true;
   });
   const head = `<div class="muted" style="font-size:12px;margin:12px 0 4px">${(watchApps || []).length} eigene Apps auf der Uhr${appsLoading ? ' · aktualisiere …' : ''}</div>`;
   if (!rows.length) { el.innerHTML = head + '<div class="empty">' + (filter === 'mine' ? 'Noch nichts über UhrWerk installiert.' : 'Keine App gefunden.') + '</div>'; return; }
-  el.innerHTML = head + rows.map(a => `<div class="app" data-p="${esc(a.p)}"><div class="l"><div class="n">${esc(a.n)}${mine[a.p] ? '<i class="mk"></i>' : ''}</div><div class="p">${esc(a.p)}${a.v ? ' · ' + esc(a.v) : ''}</div></div><button class="more" aria-label="Mehr"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></button></div>`).join('');
+  el.innerHTML = head + rows.map(a => `<div class="app" data-p="${esc(a.p)}">${thumbHtml(a)}<div class="l"><div class="n">${esc(a.n)}${mine[a.p] ? '<i class="mk"></i>' : ''}</div><div class="p">${esc(a.p)}${a.v ? ' · ' + esc(a.v) : ''}</div></div><button class="more" aria-label="Mehr"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></button></div>`).join('');
 }
 $('#list').addEventListener('click', e => {
   if (e.target.id === 'appsConn') { if (st.paired) connect('', 0); show('watch'); return; }
@@ -424,8 +455,8 @@ function openAppSheet(p) {
   const a = (watchApps || []).find(x => x.p === p); if (!a) return;
   sheetPkg = p; uninstArmed = false;
   const m = mine[p];
-  openSheet(a.n, `<p class="muted" style="font-size:12.5px;word-break:break-all;margin-top:0">${esc(p)}</p>
-    <div class="kv" id="appKv"><div><span>Versionscode</span><span>${esc(a.v || '–')}</span></div>${m ? `<div><span>Über UhrWerk</span><span>${dshort(m.t)}${m.v ? ' · ' + esc(m.v) : ''}</span></div>` : ''}<div><span>Typ</span><span>${a.l ? 'App mit Symbol' : m && m.face ? 'Zifferblatt' : 'Zifferblatt oder Dienst'}</span></div></div>
+  openSheet(a.n, `${thumbHtml(a, true)}<p class="muted" style="font-size:12.5px;word-break:break-all;margin-top:0;text-align:center">${esc(p)}</p>
+    <div class="kv" id="appKv"><div><span>Versionscode</span><span>${esc(a.v || '–')}</span></div>${m ? `<div><span>Über UhrWerk</span><span>${dshort(m.t)}${m.v ? ' · ' + esc(m.v) : ''}</span></div>` : ''}<div><span>Typ</span><span>${a.l ? 'App mit Symbol' : isFace(a) ? 'Zifferblatt' : 'Dienst ohne Symbol'}</span></div></div>
     <div class="sheet-acts">${a.l ? '<button class="btn" data-sa="launch">Auf der Uhr öffnen</button>' : ''}<button class="btn danger" data-sa="uninst">Deinstallieren</button></div>`);
   N && N.appDetail(p);
 }
@@ -556,6 +587,7 @@ const INTRO = [
   {art: 'feedback', t: 'Feedback & Updates', p: 'Unten in der Leiste: Feedback mit Vorauswahl und Einstellungen. Neue Versionen findet UhrWerk bei jedem Öffnen selbst.'}
 ];
 const NEWS = [
+  {v: '1.3', art: 'apps', t: 'Vorschaubilder', p: 'Unter „Apps“ siehst du jetzt zu jeder App auf der Uhr ihr Symbol – bei Zifferblättern das echte Vorschaubild – und den richtigen Namen. So findest du schnell, was du deinstallieren möchtest. Neu ist auch der Filter „Zifferblätter“.'},
   {v: '1.2', art: 'apps', t: 'Zifferblätter immer aktuell', p: 'Beim Verbinden vergleicht UhrWerk deine Zifferblätter mit dem Katalog auf GitHub. Neue Versionen installierst du mit einem Tipp auf „Update“ – fehlende Zifferblätter direkt mit „Installieren“.'},
   {v: '1.1', art: 'apk', t: 'Rückmeldung nach der Installation', p: 'Nach dem Installieren meldet UhrWerk jetzt zuverlässig „Installiert“ und bleibt nicht mehr hängen. Auch Uhr-Infos, App-Liste und Screenshots haben ein Zeitlimit.'},
   {v: '1.0', art: 'ring', t: 'UhrWerk ist da', p: 'APKs und Zifferblätter per WLAN auf die Galaxy Watch bringen – mit Kopplungscode, ganz ohne PC.'},
