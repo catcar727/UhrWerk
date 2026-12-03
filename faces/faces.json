@@ -184,12 +184,12 @@
   {
    "pkg": "de.catcar727.wetterstation",
    "name": "WetterStation",
-   "ver": "1.0",
-   "vc": 1,
-   "file": "wetterstation-1.0-release.apk",
+   "ver": "1.1",
+   "vc": 2,
+   "file": "wetterstation-1.1-release.apk",
    "desc": "Wetter im WetterWerk-Stil: aktuell, 5-Stunden- und 3-Tage-Vorschau",
-   "notes": "Erste Version",
-   "size": 269881
+   "notes": "Behoben: Zifferblatt wurde auf der Uhr nicht angezeigt",
+   "size": 271440
   },
   {
    "pkg": "de.catcar727.aurorawerk",
