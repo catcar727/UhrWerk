@@ -300,3 +300,6 @@ nav .badge{position:absolute;top:0;left:calc(50% + 22px);width:6px;height:6px;bo
 .face .del{flex:none;width:34px;height:34px;border:0;background:none;padding:6px;margin-left:-6px;opacity:.6}
 .face .del svg{width:20px;height:20px;fill:none;stroke:var(--mu);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .face .btn.danger.solid{padding:8px 12px}
+.face .fthumb{width:54px;height:54px;border-radius:50%;flex:none;background:#111;object-fit:cover}
+.face{cursor:pointer}
+.fbig{display:block;width:72%;max-width:300px;aspect-ratio:1;margin:4px auto 10px;border-radius:50%;background:#111;box-shadow:0 0 0 1px var(--line2)}

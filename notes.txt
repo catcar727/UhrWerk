@@ -1,3 +1,4 @@
-UhrWerk 1.4
-- Neu: Zifferblätter, die noch nie auf der Uhr waren, sind im Katalog als „NEU“ markiert und stehen oben
-- Neu: Zifferblätter dauerhaft löschen – von der Uhr entfernen und nie wieder im Katalog oder als Update anzeigen (zurückholen unter Einstellungen)
+UhrWerk 1.5
+- Neu: Vorschaubilder im Zifferblatt-Katalog
+- Tipp auf ein Zifferblatt öffnet die große Vorschau mit Beschreibung, Installieren und Dauerhaft löschen
+- Katalog: 10 neue Sport-Zifferblätter

@@ -1,6 +1,116 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "faces": [
+  {
+   "name": "SplitWerk",
+   "pkg": "de.catcar727.splitwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "splitwerk-1.0-release.apk",
+   "size": 1123279,
+   "desc": "Zweigeteilt: Uhrzeit oben, Puls, Schritte, km und Tagesziel unten",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.splitwerk.webp"
+  },
+  {
+   "name": "KachelWerk Sport",
+   "pkg": "de.catcar727.kachelwerksport",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "kachelwerksport-1.0-release.apk",
+   "size": 594763,
+   "desc": "Sechs Sport-Kacheln: Schritte, Puls, Kalorien, km, Aktivminuten, Akku",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.kachelwerksport.webp"
+  },
+  {
+   "name": "PureWerk",
+   "pkg": "de.catcar727.purewerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "purewerk-1.0-release.apk",
+   "size": 762763,
+   "desc": "Reduziert: dünne Ziffern, eine Ziellinie, Schritte, Puls, Kalorien",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.purewerk.webp"
+  },
+  {
+   "name": "SekundenWerk",
+   "pkg": "de.catcar727.sekundenwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "sekundenwerk-1.0-release.apk",
+   "size": 865164,
+   "desc": "Sekundenring für Satzpausen und Intervalle, Puls, Schritte",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.sekundenwerk.webp"
+  },
+  {
+   "name": "TachoWerk",
+   "pkg": "de.catcar727.tachowerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "tachowerk-1.0-release.apk",
+   "size": 865164,
+   "desc": "Schrittziel als Tacho-Skala, Distanz, Puls, Kalorien",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.tachowerk.webp"
+  },
+  {
+   "name": "SprintWerk",
+   "pkg": "de.catcar727.sprintwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "sprintwerk-1.0-release.apk",
+   "size": 943053,
+   "desc": "Große Sportziffern, Puls- und Schrittbogen, Kalorien und Distanz",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.sprintwerk.webp"
+  },
+  {
+   "name": "BalkenWerk",
+   "pkg": "de.catcar727.balkenwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "balkenwerk-1.0-release.apk",
+   "size": 590667,
+   "desc": "Tagesziele als Balken: Schritte, Kalorien, Aktivminuten, Etagen",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.balkenwerk.webp"
+  },
+  {
+   "name": "DatenWerk",
+   "pkg": "de.catcar727.datenwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "datenwerk-1.0-release.apk",
+   "size": 852876,
+   "desc": "Sportuhr-Raster: Schritte, Uhrzeit, Puls, Kalorien, Akku",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.datenwerk.webp"
+  },
+  {
+   "name": "PulsWerk Zone",
+   "pkg": "de.catcar727.pulswerkzone",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "pulswerkzone-1.0-release.apk",
+   "size": 1123278,
+   "desc": "Großer Live-Puls mit 5-Zonen-Balken und Zonenname",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.pulswerkzone.webp"
+  },
+  {
+   "name": "RingWerk",
+   "pkg": "de.catcar727.ringwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "ringwerk-1.0-release.apk",
+   "size": 672587,
+   "desc": "Drei Tagesringe: Schritte, Kalorien, Aktivminuten, dazu Puls",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.ringwerk.webp"
+  },
   {
    "pkg": "de.hitzler.muskelwerk.uhr",
    "name": "GoRilla MuskelWerk Uhr",
@@ -9,7 +119,8 @@
    "file": "gorilla-muskelwerk-uhr-1.1-release.apk",
    "desc": "Uhr-App: Pausen-Timer mit Vibration, Daumen-Bewertung pro Satz, Gewicht per Lünette, Live-Puls, Infofelder",
    "notes": "Daumen nach jedem Satz (👍 leicht / 👊 passend / 👎 zu schwer), Vorschlag wie Handy-App",
-   "size": 8280820
+   "size": 8280820,
+   "img": "previews/de.hitzler.muskelwerk.uhr.webp"
   },
   {
    "pkg": "de.catcar727.gorillawerk",
@@ -19,7 +130,8 @@
    "file": "gorillawerk-1.0-release.apk",
    "desc": "Kong im Goldring mit Pause, Übung, Sätzen und Woche aus der GoRilla-Uhr-App",
    "notes": "Erste Version",
-   "size": 317437
+   "size": 317437,
+   "img": "previews/de.catcar727.gorillawerk.webp"
   },
   {
    "pkg": "de.catcar727.zeitwerk",
@@ -29,7 +141,8 @@
    "file": "zeitwerk-1.2-release.apk",
    "desc": "Ruhepol-Look mit Sekundenring, Ringfarbe anpassbar",
    "notes": "Kleine Korrektur für künftige Wear-OS-Versionen",
-   "size": 264403
+   "size": 264403,
+   "img": "previews/de.catcar727.zeitwerk.webp"
   },
   {
    "pkg": "de.catcar727.neonwerk.ringe",
@@ -39,7 +152,8 @@
    "file": "neonwerk-ringe-1.0-release.apk",
    "desc": "Leuchtende Ringe für Stunde, Minute und Sekunde, 5 Farbschemata",
    "notes": "Erste Version",
-   "size": 259743
+   "size": 259743,
+   "img": "previews/de.catcar727.neonwerk.ringe.webp"
   },
   {
    "pkg": "de.catcar727.neonwerk.analog",
@@ -49,7 +163,8 @@
    "file": "neonwerk-analog-1.0-release.apk",
    "desc": "Neon-Zeigeruhr, Zeiger und Skala in 5 Farben",
    "notes": "Erste Version",
-   "size": 242262
+   "size": 242262,
+   "img": "previews/de.catcar727.neonwerk.analog.webp"
   },
   {
    "pkg": "de.catcar727.neonwerk.synthwave",
@@ -59,7 +174,8 @@
    "file": "neonwerk-synthwave-1.0-release.apk",
    "desc": "Retro-Sonne mit Gitterboden, Farbe der Uhrzeit anpassbar",
    "notes": "Erste Version",
-   "size": 397394
+   "size": 397394,
+   "img": "previews/de.catcar727.neonwerk.synthwave.webp"
   },
   {
    "pkg": "de.catcar727.infowerk",
@@ -69,7 +185,8 @@
    "file": "infowerk-1.0-release.apk",
    "desc": "Alles auf einen Blick: Wetter im WetterWerk-Stil, Puls, Schritte, Akku, Termin",
    "notes": "Erste Version",
-   "size": 311469
+   "size": 311469,
+   "img": "previews/de.catcar727.infowerk.webp"
   },
   {
    "pkg": "de.catcar727.pulswerk",
@@ -79,7 +196,8 @@
    "file": "pulswerk-1.0-release.apk",
    "desc": "Animierte Herzlinie im Takt deines Pulses mit Herzfrequenzzonen",
    "notes": "Erste Version",
-   "size": 262306
+   "size": 262306,
+   "img": "previews/de.catcar727.pulswerk.webp"
   },
   {
    "pkg": "de.catcar727.grandwerk",
@@ -89,7 +207,8 @@
    "file": "grandwerk-1.0-release.apk",
    "desc": "Guilloché-Zifferblatt, drehender Tourbillon-Käfig, Gangreserve = Akku, 3 Farben",
    "notes": "Erste Version",
-   "size": 1052393
+   "size": 1052393,
+   "img": "previews/de.catcar727.grandwerk.webp"
   },
   {
    "pkg": "de.catcar727.tempowerk",
@@ -99,7 +218,8 @@
    "file": "tempowerk-1.0-release.apk",
    "desc": "Carbon-Rennchronograph mit Tachymeter, Schritte, Puls und Akku",
    "notes": "Erste Version",
-   "size": 392195
+   "size": 392195,
+   "img": "previews/de.catcar727.tempowerk.webp"
   },
   {
    "pkg": "de.catcar727.lunawerk",
@@ -109,7 +229,8 @@
    "file": "lunawerk-1.0-release.apk",
    "desc": "Obsidian & Roségold mit echter Mondphase und Datum",
    "notes": "Erste Version",
-   "size": 484588
+   "size": 484588,
+   "img": "previews/de.catcar727.lunawerk.webp"
   },
   {
    "pkg": "de.catcar727.sternwerk",
@@ -119,7 +240,8 @@
    "file": "sternwerk-1.0-release.apk",
    "desc": "Drehende Sternkarte, 24-h-Sonnenzeiger, funkelnde Sterne",
    "notes": "Erste Version",
-   "size": 639231
+   "size": 639231,
+   "img": "previews/de.catcar727.sternwerk.webp"
   },
   {
    "pkg": "de.catcar727.cockpitwerk",
@@ -129,7 +251,8 @@
    "file": "cockpitwerk-1.0-release.apk",
    "desc": "Glascockpit mit Horizont, Kompassband, Akku- und Pulsband, Schritte, Benachrichtigungen",
    "notes": "Erste Version",
-   "size": 222052
+   "size": 222052,
+   "img": "previews/de.catcar727.cockpitwerk.webp"
   },
   {
    "pkg": "de.catcar727.konsolewerk",
@@ -139,7 +262,8 @@
    "file": "konsolewerk-1.0-release.apk",
    "desc": "Terminal-Look: Datum, KW, Puls, Schritte, Akku-Balken, Wetter, Mond, Nachrichten, blinkender Cursor",
    "notes": "Erste Version",
-   "size": 248261
+   "size": 248261,
+   "img": "previews/de.catcar727.konsolewerk.webp"
   },
   {
    "pkg": "de.catcar727.nixiewerk",
@@ -149,7 +273,8 @@
    "file": "nixiewerk-1.0-release.apk",
    "desc": "Glimmröhren-Uhr mit blinkenden Glimmlampen, Puls, Schritte, Akku, KW",
    "notes": "Erste Version",
-   "size": 393163
+   "size": 393163,
+   "img": "previews/de.catcar727.nixiewerk.webp"
   },
   {
    "pkg": "de.catcar727.kachelwerk",
@@ -159,7 +284,8 @@
    "file": "kachelwerk-1.0-release.apk",
    "desc": "Kachel-Dashboard: Wetter, Puls, Schrittziel, Akku mit Temperatur, Nachrichten, Termin, Mond",
    "notes": "Erste Version",
-   "size": 201596
+   "size": 201596,
+   "img": "previews/de.catcar727.kachelwerk.webp"
   },
   {
    "pkg": "de.catcar727.sportwerk",
@@ -169,7 +295,8 @@
    "file": "sportwerk-1.0-release.apk",
    "desc": "Große Ziffern, Herzfrequenzzonen, Schrittziel, Distanz, Kalorien, Akku",
    "notes": "Erste Version",
-   "size": 178376
+   "size": 178376,
+   "img": "previews/de.catcar727.sportwerk.webp"
   },
   {
    "pkg": "de.catcar727.rennwerk",
@@ -179,7 +306,8 @@
    "file": "rennwerk-1.0-release.apk",
    "desc": "Renn-Telemetrie: Sekunden als Drehzahlbogen, Schaltblitze, Tank = Akku, Temperatur = Puls",
    "notes": "Erste Version",
-   "size": 195362
+   "size": 195362,
+   "img": "previews/de.catcar727.rennwerk.webp"
   },
   {
    "pkg": "de.catcar727.gitterwerk",
@@ -189,7 +317,8 @@
    "file": "gitterwerk-1.0-release.apk",
    "desc": "Cyber-Look mit Leiterbahnen, Lauflicht, Neon-Uhrzeit und Sechseck-Werten",
    "notes": "Erste Version",
-   "size": 216960
+   "size": 216960,
+   "img": "previews/de.catcar727.gitterwerk.webp"
   },
   {
    "pkg": "de.catcar727.typowerk",
@@ -199,7 +328,8 @@
    "file": "typowerk-1.0-release.apk",
    "desc": "Schweizer Typografie auf Papier: Tag, KW, Tag des Jahres, Mond, Puls, Schritte, Akku",
    "notes": "Erste Version",
-   "size": 534681
+   "size": 534681,
+   "img": "previews/de.catcar727.typowerk.webp"
   },
   {
    "pkg": "de.catcar727.wetterstation",
@@ -209,7 +339,8 @@
    "file": "wetterstation-1.1-release.apk",
    "desc": "Wetter im WetterWerk-Stil: aktuell, 5-Stunden- und 3-Tage-Vorschau",
    "notes": "Behoben: Zifferblatt wurde auf der Uhr nicht angezeigt",
-   "size": 271440
+   "size": 271440,
+   "img": "previews/de.catcar727.wetterstation.webp"
   },
   {
    "pkg": "de.catcar727.aurorawerk",
@@ -219,7 +350,8 @@
    "file": "aurorawerk-1.0-release.apk",
    "desc": "Glaskarten über bewegtem Polarlicht, Puls, Schritte, Akku, Mond",
    "notes": "Erste Version",
-   "size": 396014
+   "size": 396014,
+   "img": "previews/de.catcar727.aurorawerk.webp"
   }
  ]
 }
