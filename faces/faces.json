@@ -2,6 +2,17 @@
  "updated": "2026-12-06",
  "faces": [
   {
+   "name": "KreisWerk",
+   "pkg": "de.catcar727.kreiswerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "kreiswerk-1.0-release.apk",
+   "size": 258977,
+   "desc": "Große Stunde links, Minute in der Kapsel, ruhende Minutenskala rundum – minimalistisch",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.kreiswerk.webp"
+  },
+  {
    "name": "PunktWerk Weiß",
    "pkg": "de.catcar727.punktwerkweiss",
    "ver": "1.0",
