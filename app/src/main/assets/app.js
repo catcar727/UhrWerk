@@ -319,7 +319,8 @@ window.onUninst = (pkg, ok, out) => {
     toast('Deinstalliert');
     watchApps = (watchApps || []).filter(a => a.p !== pkg);
     if (mine[pkg]) { delete mine[pkg]; LS.set('mine', mine); }
-    $('#sheet').hidden = true; renderApps();
+    if (isGone(pkg)) toast('Dauerhaft gelöscht');
+    $('#sheet').hidden = true; renderApps(); renderFaces();
   } else toast('Deinstallieren fehlgeschlagen: ' + out);
 };
 function renderHist() {
@@ -332,6 +333,27 @@ function renderHist() {
 /* ---------- Zifferblatt-Katalog & Updates (1.2) ---------- */
 const CAT_BASE = 'https://raw.githubusercontent.com/catcar727/UhrWerk/main/faces/';
 let catalog = LS.get('catalog', null), catBusy = '', autoInstallPkg = '', faceNotified = '';
+/* 1.4: „Neu“-Markierung & dauerhaft gelöschte Zifferblätter */
+let faceSeen = LS.get('faceSeen', null), faceGone = LS.get('faceGone', []), goneArmed = '';
+const isGone = p => faceGone.includes(p);
+const visibleCat = () => (catalog || []).filter(f => !isGone(f.pkg));
+function markSeen() {
+  if (!watchApps || !catalog) return;
+  const on = catalog.filter(f => watchVc(f.pkg) >= 0).map(f => f.pkg);
+  if (faceSeen == null) faceSeen = [];
+  let ch = false; on.forEach(p => { if (!faceSeen.includes(p)) { faceSeen.push(p); ch = true; } });
+  if (ch || LS.get('faceSeen', null) == null) LS.set('faceSeen', faceSeen);
+}
+const isNewFace = f => faceSeen != null && !faceSeen.includes(f.pkg) && watchVc(f.pkg) < 0;
+function goneFace(pkg) {
+  if (!faceGone.includes(pkg)) faceGone.push(pkg); LS.set('faceGone', faceGone);
+  goneArmed = '';
+  const on = watchVc(pkg) >= 0;
+  if (on && N && st.connected) { N.uninstall(pkg); toast('Wird von der Uhr gelöscht …'); }
+  else toast(on ? 'Aus dem Katalog gelöscht – auf der Uhr beim nächsten Verbinden entfernen' : 'Dauerhaft gelöscht');
+  renderFaces(); if (view === 'set') renderSettings();
+}
+function restoreFace(pkg) { faceGone = faceGone.filter(p => p !== pkg); LS.set('faceGone', faceGone); renderFaces(); renderSettings(); toast('Wieder im Katalog'); }
 async function loadCatalog() {
   if (!cfg.faceUpdates) return;
   try {
@@ -341,7 +363,7 @@ async function loadCatalog() {
   renderFaces();
 }
 const watchVc = p => { const a = (watchApps || []).find(x => x.p === p); return a ? (+a.v || 0) : -1; };
-function faceUpdates() { return (catalog || []).filter(f => { const v = watchVc(f.pkg); return v >= 0 && v < f.vc; }); }
+function faceUpdates() { return visibleCat().filter(f => { const v = watchVc(f.pkg); return v >= 0 && v < f.vc; }); }
 function renderFaces() {
   const sec = $('#facesSec');
   if (!cfg.faceUpdates || !catalog || !catalog.length || !st.paired) { sec.hidden = true; return; }
@@ -349,7 +371,12 @@ function renderFaces() {
   const known = !!watchApps;
   const ups = known ? faceUpdates() : [];
   $('#facesHint').textContent = !st.connected ? 'nicht verbunden' : !known ? 'prüfe …' : ups.length ? ups.length + (ups.length === 1 ? ' Update' : ' Updates') : 'alles aktuell';
-  $('#faces').innerHTML = catalog.map(f => {
+  if (known) markSeen();
+  const list = visibleCat();
+  const neu = known ? list.filter(isNewFace).length : 0;
+  if (known && st.connected && neu && !ups.length) $('#facesHint').textContent = neu + ' neu';
+  const order = known ? list.slice().sort((a, b) => isNewFace(b) - isNewFace(a)) : list;
+  $('#faces').innerHTML = order.map(f => {
     const v = known ? watchVc(f.pkg) : null;
     let right = '', sub = esc(f.desc || '');
     if (catBusy === f.pkg) right = '<span class="ok">lädt …</span>';
@@ -357,7 +384,11 @@ function renderFaces() {
     else if (v < 0) right = `<button class="btn" data-face="${esc(f.pkg)}">Installieren</button>`;
     else if (v < f.vc) { right = `<button class="btn solid" data-face="${esc(f.pkg)}">Update</button>`; sub = '<i>Neu: ' + esc(f.ver) + '</i>' + (f.notes ? ' · ' + esc(f.notes) : ''); }
     else { right = '<span class="ok">✓ aktuell</span>'; sub = '<b>Auf der Uhr</b> · ' + sub; }
-    return `<div class="face"><div class="l"><div class="n">${esc(f.name)}<sup>${esc(f.ver)}</sup></div><div class="p">${sub}</div></div>${right}</div>`;
+    const nb = known && isNewFace(f) ? '<span class="newb">NEU</span>' : '';
+    const del = goneArmed === f.pkg
+      ? `<button class="btn danger solid" data-gone="${esc(f.pkg)}">Löschen?</button>`
+      : `<button class="del" data-gonea="${esc(f.pkg)}" aria-label="Dauerhaft löschen"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button>`;
+    return `<div class="face"><div class="l"><div class="n">${esc(f.name)}<sup>${esc(f.ver)}</sup>${nb}</div><div class="p">${sub}</div></div>${goneArmed === f.pkg ? '' : right}${del}</div>`;
   }).join('');
   if (known && ups.length && st.connected) {
     const key = ups.map(f => f.pkg + f.vc).join();
@@ -365,6 +396,9 @@ function renderFaces() {
   }
 }
 $('#faces').addEventListener('click', e => {
+  const ga = e.target.closest('[data-gonea]'); if (ga) { goneArmed = goneArmed === ga.dataset.gonea ? '' : ga.dataset.gonea; renderFaces(); if (goneArmed) toast('Nochmal tippen: von der Uhr löschen und nie mehr anzeigen'); return; }
+  const g = e.target.closest('[data-gone]'); if (g) return goneFace(g.dataset.gone);
+  if (goneArmed) { goneArmed = ''; renderFaces(); }
   const b = e.target.closest('[data-face]'); if (!b || !N) return;
   const f = (catalog || []).find(x => x.pkg === b.dataset.face); if (!f) return;
   if (!st.connected) return toast('Erst mit der Uhr verbinden');
@@ -423,6 +457,8 @@ window.onApps = (list, err) => {
   if (list) { watchApps = list.map(a => Object.assign(a, {n: pretty(a.p)})).sort((x, y) => x.n.localeCompare(y.n, 'de')); }
   else appsErr = err || 'Liste konnte nicht geladen werden';
   loadState(); renderApps(); renderFaces(); queueThumbs();
+  const left = list && N && st.connected ? faceGone.find(p => watchVc(p) >= 0) : null;
+  if (left) N.uninstall(left);
 };
 function renderApps() {
   const el = $('#list');
@@ -457,7 +493,7 @@ function openAppSheet(p) {
   const m = mine[p];
   openSheet(a.n, `${thumbHtml(a, true)}<p class="muted" style="font-size:12.5px;word-break:break-all;margin-top:0;text-align:center">${esc(p)}</p>
     <div class="kv" id="appKv"><div><span>Versionscode</span><span>${esc(a.v || '–')}</span></div>${m ? `<div><span>Über UhrWerk</span><span>${dshort(m.t)}${m.v ? ' · ' + esc(m.v) : ''}</span></div>` : ''}<div><span>Typ</span><span>${a.l ? 'App mit Symbol' : isFace(a) ? 'Zifferblatt' : 'Dienst ohne Symbol'}</span></div></div>
-    <div class="sheet-acts">${a.l ? '<button class="btn" data-sa="launch">Auf der Uhr öffnen</button>' : ''}<button class="btn danger" data-sa="uninst">Deinstallieren</button></div>`);
+    <div class="sheet-acts">${a.l ? '<button class="btn" data-sa="launch">Auf der Uhr öffnen</button>' : ''}<button class="btn danger" data-sa="uninst">Deinstallieren</button>${(catalog || []).some(f => f.pkg === p) ? '<button class="btn danger" data-sa="gone">Dauerhaft löschen</button>' : ''}</div>`);
   N && N.appDetail(p);
 }
 window.onAppDetail = (p, out) => {
@@ -492,6 +528,9 @@ $('#sheet').addEventListener('click', e => {
     case 'uninst':
       if (!uninstArmed) { uninstArmed = true; b.textContent = 'Wirklich deinstallieren?'; b.classList.add('solid'); return; }
       b.textContent = 'Deinstalliere …'; b.disabled = true; return N.uninstall(sheetPkg);
+    case 'gone':
+      if (!uninstArmed) { uninstArmed = true; b.textContent = 'Wirklich? Kommt nie wieder'; b.classList.add('solid'); return; }
+      b.textContent = 'Lösche …'; b.disabled = true; return goneFace(sheetPkg);
     case 'forget': $('#sheet').hidden = true; N.forget(); info = null; LS.set('info', null); found = {pair: [], connect: []}; return toast('Uhr vergessen');
   }
 });
@@ -525,6 +564,10 @@ function renderSettings() {
   h += row('Anleitung: Uhr vorbereiten', 'Entwickleroptionen und Debugging über WLAN einschalten', '<button class="btn" data-act="howto">Ansehen</button>');
   h += '<div class="sec-t">Zifferblätter</div>';
   h += row('Zifferblatt-Updates suchen', 'Vergleicht beim Verbinden die Zifferblätter auf der Uhr mit dem Katalog auf GitHub', sw('faceUpdates', cfg.faceUpdates));
+  if (faceGone.length) {
+    h += row('Gelöschte Zifferblätter', faceGone.length + ' dauerhaft ausgeblendet – erscheinen nicht mehr im Katalog und bekommen keine Updates', '');
+    h += faceGone.map(p => { const f = (catalog || []).find(x => x.pkg === p); return row(esc(f ? f.name : p), '', `<button class="btn" data-restore="${esc(p)}">Zurückholen</button>`); }).join('');
+  }
   h += '<div class="sec-t">Installationen</div>';
   h += row('Verlauf leeren', hist.length + ' Einträge – nur auf diesem Handy', '<button class="btn" data-act="clearHist">Leeren</button>');
   h += '<div class="sec-t">Updates</div>';
@@ -545,6 +588,7 @@ $('#settings').addEventListener('change', e => {
   if (k === 'faceUpdates') { if (cfg.faceUpdates) { loadCatalog(); if (st.connected) loadApps(); } renderFaces(); }
 });
 $('#settings').addEventListener('click', e => {
+  const r = e.target.closest('[data-restore]'); if (r) return restoreFace(r.dataset.restore);
   const b = e.target.closest('[data-act]'); if (!b) return;
   switch (b.dataset.act) {
     case 'disc': return N && N.disconnect();
@@ -587,6 +631,8 @@ const INTRO = [
   {art: 'feedback', t: 'Feedback & Updates', p: 'Unten in der Leiste: Feedback mit Vorauswahl und Einstellungen. Neue Versionen findet UhrWerk bei jedem Öffnen selbst.'}
 ];
 const NEWS = [
+  {v: '1.4', art: 'apps', t: 'Neue Zifferblätter auf einen Blick', p: 'Zifferblätter, die noch nie auf deiner Uhr waren, tragen im Katalog ein „NEU“ und stehen ganz oben.'},
+  {v: '1.4', art: 'apps', t: 'Dauerhaft löschen', p: 'Tippe im Katalog auf den Papierkorb und bestätige: Das Zifferblatt wird von der Uhr gelöscht und taucht nie wieder auf – auch nicht als Update. Zurückholen kannst du es unter Einstellungen.'},
   {v: '1.3', art: 'apps', t: 'Vorschaubilder', p: 'Unter „Apps“ siehst du jetzt zu jeder App auf der Uhr ihr Symbol – bei Zifferblättern das echte Vorschaubild – und den richtigen Namen. So findest du schnell, was du deinstallieren möchtest. Neu ist auch der Filter „Zifferblätter“.'},
   {v: '1.2', art: 'apps', t: 'Zifferblätter immer aktuell', p: 'Beim Verbinden vergleicht UhrWerk deine Zifferblätter mit dem Katalog auf GitHub. Neue Versionen installierst du mit einem Tipp auf „Update“ – fehlende Zifferblätter direkt mit „Installieren“.'},
   {v: '1.1', art: 'apk', t: 'Rückmeldung nach der Installation', p: 'Nach dem Installieren meldet UhrWerk jetzt zuverlässig „Installiert“ und bleibt nicht mehr hängen. Auch Uhr-Infos, App-Liste und Screenshots haben ein Zeitlimit.'},

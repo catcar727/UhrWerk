@@ -1,4 +1,3 @@
-UhrWerk 1.3
-- Neu: Vorschaubilder in der App-Liste – bei Zifferblättern das echte Vorschaubild, sonst das App-Symbol
-- Apps auf der Uhr tragen jetzt ihren richtigen Namen statt des Paketnamens
-- Neuer Filter „Zifferblätter“, großes Vorschaubild im Detailfenster
+UhrWerk 1.4
+- Neu: Zifferblätter, die noch nie auf der Uhr waren, sind im Katalog als „NEU“ markiert und stehen oben
+- Neu: Zifferblätter dauerhaft löschen – von der Uhr entfernen und nie wieder im Katalog oder als Update anzeigen (zurückholen unter Einstellungen)
