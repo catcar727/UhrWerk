@@ -279,12 +279,12 @@
   {
    "pkg": "de.catcar727.kachelwerk",
    "name": "KachelWerk",
-   "ver": "1.0",
-   "vc": 1,
-   "file": "kachelwerk-1.0-release.apk",
-   "desc": "Kachel-Dashboard: Wetter, Puls, Schrittziel, Akku mit Temperatur, Nachrichten, Termin, Mond",
-   "notes": "Erste Version",
-   "size": 201596,
+   "ver": "1.1",
+   "vc": 2,
+   "file": "kachelwerk-1.1-release.apk",
+   "desc": "Kachel-Dashboard im Ruhepol-Look: Wetter, Puls, Schrittring, Akku, Nachrichten, Termin, Mond",
+   "notes": "Neu im Ruhepol-Design; behoben: Uhr blieb nach Auswahl schwarz",
+   "size": 312152,
    "img": "previews/de.catcar727.kachelwerk.webp"
   },
   {
