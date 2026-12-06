@@ -2,6 +2,28 @@
  "updated": "2026-12-06",
  "faces": [
   {
+   "name": "PunktWerk Weiß",
+   "pkg": "de.catcar727.punktwerkweiss",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "punktwerkweiss-1.0-release.apk",
+   "size": 209945,
+   "desc": "Punktmatrix in Weiß: Sekunden-Segmentring, Sonnenauf-/untergang, Akku, nächster Termin, Puls, Schritte",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.punktwerkweiss.webp"
+  },
+  {
+   "name": "PunktWerk Türkis",
+   "pkg": "de.catcar727.punktwerktuerkis",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "punktwerktuerkis-1.0-release.apk",
+   "size": 185369,
+   "desc": "Punktmatrix in Türkis: Stunde über Minute, Sekunden-Punktring, Puls, Akku, Datum, Schrittring",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.punktwerktuerkis.webp"
+  },
+  {
    "name": "SplitWerk",
    "pkg": "de.catcar727.splitwerk",
    "ver": "1.2",
