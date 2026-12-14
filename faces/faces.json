@@ -2,6 +2,17 @@
  "updated": "2026-12-06",
  "faces": [
   {
+   "name": "KreisWerk Pro",
+   "pkg": "de.catcar727.kreiswerkpro",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "kreiswerkpro-1.0-release.apk",
+   "size": 295841,
+   "desc": "Wie Concentric: große Stunde, Minute in der Kapsel, Lesefenster mit Nachbarminuten; dazu Schritte-Bogen oben und Akku-Bogen unten",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.kreiswerkpro.webp"
+  },
+  {
    "name": "KreisWerk",
    "pkg": "de.catcar727.kreiswerk",
    "ver": "1.0",
