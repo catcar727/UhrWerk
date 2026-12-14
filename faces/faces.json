@@ -15,23 +15,23 @@
   {
    "name": "KreisWerk Pro",
    "pkg": "de.catcar727.kreiswerkpro",
-   "ver": "1.0",
-   "vc": 1,
-   "file": "kreiswerkpro-1.0-release.apk",
-   "size": 295841,
+   "ver": "1.1",
+   "vc": 2,
+   "file": "kreiswerkpro-1.1-release.apk",
+   "size": 299937,
    "desc": "Wie Concentric: große Stunde, Minute in der Kapsel, Lesefenster mit Nachbarminuten; dazu Schritte-Bogen oben und Akku-Bogen unten",
-   "notes": "Erste Version",
+   "notes": "Neu: Farbmenü (8 Farben) über „Anpassen“",
    "img": "previews/de.catcar727.kreiswerkpro.webp"
   },
   {
    "name": "KreisWerk",
    "pkg": "de.catcar727.kreiswerk",
-   "ver": "1.0",
-   "vc": 1,
-   "file": "kreiswerk-1.0-release.apk",
-   "size": 258977,
+   "ver": "1.1",
+   "vc": 2,
+   "file": "kreiswerk-1.1-release.apk",
+   "size": 275361,
    "desc": "Große Stunde links, Minute in der Kapsel, ruhende Minutenskala rundum – minimalistisch",
-   "notes": "Erste Version",
+   "notes": "Neu: Farbmenü (8 Farben) über „Anpassen“",
    "img": "previews/de.catcar727.kreiswerk.webp"
   },
   {
