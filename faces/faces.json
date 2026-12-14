@@ -158,12 +158,12 @@
   {
    "name": "RingWerk",
    "pkg": "de.catcar727.ringwerk",
-   "ver": "1.2",
-   "vc": 3,
-   "file": "ringwerk-1.2-release.apk",
+   "ver": "1.3",
+   "vc": 4,
+   "file": "ringwerk-1.3-release.apk",
    "size": 398155,
    "desc": "Drei Tagesringe: Schritte, Kalorien, Aktivminuten, dazu Puls",
-   "notes": "Behoben: Zifferblatt ließ sich auswählen, wurde aber nicht angezeigt",
+   "notes": "Leere Felder (Kalorien/Aktivminuten) jetzt klar als „+“ zum Antippen/Zuweisen",
    "img": "previews/de.catcar727.ringwerk.webp"
   },
   {
