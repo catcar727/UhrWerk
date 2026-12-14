@@ -2,6 +2,17 @@
  "updated": "2026-12-06",
  "faces": [
   {
+   "name": "BandWerk",
+   "pkg": "de.catcar727.bandwerk",
+   "ver": "1.0",
+   "vc": 1,
+   "file": "bandwerk-1.0-release.apk",
+   "size": 267096,
+   "desc": "Große Stunde links, senkrechtes Minutenband rechts mit der Minute in der Kapsel; Puls, Schritte, Akku",
+   "notes": "Erste Version",
+   "img": "previews/de.catcar727.bandwerk.webp"
+  },
+  {
    "name": "KreisWerk Pro",
    "pkg": "de.catcar727.kreiswerkpro",
    "ver": "1.0",
