@@ -4,23 +4,23 @@
   {
    "name": "ZirkelWerk",
    "pkg": "de.catcar727.zirkelwerk",
-   "ver": "1.0",
-   "vc": 1,
-   "file": "zirkelwerk-1.0-release.apk",
-   "size": 291672,
+   "ver": "1.1",
+   "vc": 2,
+   "file": "zirkelwerk-1.1-release.apk",
+   "size": 283480,
    "desc": "Concentric-Stil in Pink: große Stunde, Minute in der Kapsel, Lesefenster; Schritte, Puls, Akku und ein zuweisbares Temperatur-Feld",
-   "notes": "Erste Version",
+   "notes": "Neu: Farbmenü (9 Farben) über „Anpassen“",
    "img": "previews/de.catcar727.zirkelwerk.webp"
   },
   {
    "name": "TaktWerk",
    "pkg": "de.catcar727.taktwerk",
-   "ver": "1.0",
-   "vc": 1,
-   "file": "taktwerk-1.0-release.apk",
-   "size": 291745,
+   "ver": "1.1",
+   "vc": 2,
+   "file": "taktwerk-1.1-release.apk",
+   "size": 291672,
    "desc": "Minutenring mit grünem Sekundenzeiger, Datum, große Uhrzeit und Akku",
-   "notes": "Erste Version",
+   "notes": "Neu: Farbmenü (9 Farben) über „Anpassen“",
    "img": "previews/de.catcar727.taktwerk.webp"
   },
   {
