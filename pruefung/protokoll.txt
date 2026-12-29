@@ -1,0 +1,72 @@
+Performing Streamed Install
+Success
+OK   1.5 läuft
+Performing Streamed Install
+Success
+OK   Update behält die Signatur
+OK   Hinweis erscheint nach dem Update
+OK   Erinnerung ist gestellt
+tag=*walarm*:app.uhrwerk.UMZUG
+      type=RTC_WAKEUP origWhen=2026-12-29 18:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+12h27m35s570ms app_standby=-14s362ms device_idle=-- battery_saver=-14s362ms
+      whenElapsed=+12h27m35s570ms maxWhenElapsed=+13h27m35s570ms
+OK   Benachrichtigung erscheint
+OK   Zurück schließt den Hinweis
+OK   Hinweis kommt beim nächsten Start wieder
+FEHLT: erinnert dich nicht mehr
+UhrWerk
+UhrWerk
+1.6
+Verbinden
+Ticki
+z
+Noch keine Uhr
+Einmal koppeln, dann geht alles per WLAN.
+Uhr koppeln
+1
+Auf der Uhr: 
+Einstellungen → Info zur Uhr → Software
+ und 
+7× auf „Softwareversion“
+ tippen.
+2
+Entwickleroptionen
+ öffnen, 
+ADB-Debugging
+ und 
+Debugging über WLAN
+ einschalten. Uhr und Handy müssen im selben WLAN sein.
+3
+In 
+Debugging über WLAN
+ auf 
+„Neues Gerät koppeln“
+ tippen. Die Uhr zeigt Code, IP-Adresse und Port.
+4
+Hier eintragen und koppeln. Das ist nur einmal nötig.
+IP-ADRESSE
+PORT
+KOPPLUNGSCODE
+Koppeln
+AUF DIE UHR INSTALLIEREN APK oder Zifferblatt
+APK auswählen
+Oder in einer anderen App auf „Teilen“ tippen
+und UhrWerk wählen.
+UhrWerk kommt in den Play Store
+Schließen
+Chris bringt seine Apps nach und nach zu Google Play, später auch UhrWerk. Im Moment ändert sich für dich nichts: Updates kommen weiter wie bisher.
+1 · ADRESSE SCHICKEN
+Damit du nach dem Umzug weiter Updates bekommst, braucht Chris die E-Mail-Adresse, mit der du im Play Store angemeldet bist. Er trägt sie dort als Tester ein.
+Hast du sie ihm schon für eine andere seiner Apps geschickt, schalte einfach „Adresse geschickt“ ein.
+Adresse per E-Mail schicken
+Per WhatsApp oder anders schicken
+Adresse geschickt
+Bis dahin erinnert dich UhrWerk alle zwei Tage.
+Adresse geschickt Bis dahin erinnert dich UhrWerk alle zwei Tage.
+2 · UPDATES WEITER INSTALLIEREN
+Sobald UhrWerk im Play Store ist, kommt hier ein Update, das dir den Wechsel Schritt für Schritt zeigt.
+Du findest das jederzeit unter Einstellungen → Updates.
+Uhr
+Apps
+Feedback
+Einstellungen
