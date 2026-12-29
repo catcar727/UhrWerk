@@ -1,4 +1,4 @@
-UhrWerk 1.5
-- Neu: Vorschaubilder im Zifferblatt-Katalog
-- Tipp auf ein Zifferblatt öffnet die große Vorschau mit Beschreibung, Installieren und Dauerhaft löschen
-- Katalog: 10 neue Sport-Zifferblätter
+UhrWerk 1.6
+UhrWerk kommt später in den Play Store. Im Moment ändert sich für dich nichts, Updates kommen weiter wie bisher.
+- Bitte schick Chris schon jetzt die E-Mail-Adresse, mit der du im Play Store angemeldet bist. Dann bekommst du auch später Updates.
+- Das geht nach dem Update direkt in der App. Sie erinnert dich alle zwei Tage, bis du „Adresse geschickt“ einschaltest.
