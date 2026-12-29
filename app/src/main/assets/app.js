@@ -593,7 +593,6 @@ function renderSettings() {
   h += '<div class="sec-t">Installationen</div>';
   h += row('Verlauf leeren', hist.length + ' Einträge – nur auf diesem Handy', '<button class="btn" data-act="clearHist">Leeren</button>');
   h += '<div class="sec-t">Updates</div>';
-  h += '<div class="set"><div class="l">UhrWerk kommt in den Play Store<small>Schick Chris deine Google-Adresse, damit du später weiter Updates bekommst</small></div><button class="btn" data-mv="open">Ansehen</button></div>';
   h += row('Bei jedem Öffnen nach Updates suchen', 'Sieht bei GitHub nach (' + UPD_REPO + ')', sw('autoUpdate', cfg.autoUpdate));
   h += row('Jetzt nach Updates suchen', LS.get('updLast', ''), '<button class="btn" data-act="updCheck">Suchen</button>');
   h += row('Nach dem Update automatisch starten', ov ? 'Ist eingerichtet' : 'Braucht einmalig „Über anderen Apps einblenden“. Ohne: Meldung zum Öffnen.', ov ? '<span class="muted" style="font-size:13px">✓</span>' : '<button class="btn" data-act="relaunch">Einrichten</button>');
@@ -628,7 +627,7 @@ $('#settings').addEventListener('click', e => {
     case 'priv': return openSheet('Datenschutz', PRIVACY);
   }
 });
-const PRIVACY = '<div class="ds"><h4>Kurz gesagt</h4><ul><li>Kein Konto, keine Werbung, kein Tracking.</li><li>Handy und Uhr sprechen direkt miteinander in deinem WLAN – verschlüsselt über die offizielle ADB-Kopplung.</li><li>Der Kopplungsschlüssel, der Verlauf und die Einstellungen bleiben auf dem Handy.</li></ul><h4>Was ins Internet geht</h4><ul><li>Update-Prüfung: eine Abfrage bei GitHub (' + UPD_REPO + ').</li><li>Feedback nur, wenn du es selbst über das Teilen-Menü verschickst.</li><li>Umzug zu Google Play: Deine E-Mail-Adresse geht nur an Chris, wenn du sie selbst abschickst. Er trägt sie bei Google Play als Tester ein.</li></ul><h4>Berechtigungen</h4><ul><li>WLAN/Netzwerk: um die Uhr zu finden und zu verbinden.</li><li>Unbekannte Apps installieren: nur für Updates von UhrWerk selbst.</li><li>Über anderen Apps einblenden (optional): Neustart nach Updates.</li></ul></div>';
+const PRIVACY = '<div class="ds"><h4>Kurz gesagt</h4><ul><li>Kein Konto, keine Werbung, kein Tracking.</li><li>Handy und Uhr sprechen direkt miteinander in deinem WLAN – verschlüsselt über die offizielle ADB-Kopplung.</li><li>Der Kopplungsschlüssel, der Verlauf und die Einstellungen bleiben auf dem Handy.</li></ul><h4>Was ins Internet geht</h4><ul><li>Update-Prüfung: eine Abfrage bei GitHub (' + UPD_REPO + ').</li><li>Feedback nur, wenn du es selbst über das Teilen-Menü verschickst.</li></ul><h4>Berechtigungen</h4><ul><li>WLAN/Netzwerk: um die Uhr zu finden und zu verbinden.</li><li>Unbekannte Apps installieren: nur für Updates von UhrWerk selbst.</li><li>Über anderen Apps einblenden (optional): Neustart nach Updates.</li></ul></div>';
 
 /* ---------- Einführung & Neuigkeiten (Vollbild beim Öffnen) ---------- */
 const ART = {
